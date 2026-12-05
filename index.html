@@ -218,6 +218,29 @@ tfoot td{font-weight:800;border-top:1px solid var(--muted)}
 .appbtn .badge{position:absolute;top:-6px;left:calc(50% + 24px);min-width:24px;height:24px;padding:0 7px;border-radius:99px;background:var(--fg);color:var(--bg);font-size:.76rem;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 3px var(--bg)}
 .appbtn.soon{opacity:.35;cursor:default}
 .appbtn.soon .tile{background:transparent;border-style:dashed}
+.hubtop{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px}
+.syncpill{display:inline-flex;align-items:center;gap:7px;font-size:.76rem;font-weight:700;color:var(--muted);padding:5px 11px 5px 10px;border:1px solid var(--line);border-radius:999px;white-space:nowrap;flex:none;letter-spacing:.01em}
+.syncpill i{width:7px;height:7px;border-radius:50%;background:var(--muted);flex:none}
+.syncpill.ok i{background:var(--fg)}
+.syncpill.off i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--dim)}
+.syncpill.bad{color:var(--neg)}.syncpill.bad i{background:var(--neg)}
+.syncpill.busy i{animation:sypulse 1.1s ease-in-out infinite}
+@keyframes sypulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.syncpill.busy i{animation:none}}
+.systat{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:6px 0 12px}
+.sylast{font-size:.8rem;color:var(--dim);font-weight:600}
+.syurl{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:14px}
+.syurl span{font-size:.72rem;font-weight:800;letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
+.syurl code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.82rem;color:var(--muted);word-break:break-all}
+.syacts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.syacts.row{flex-direction:row}.syacts.row .btn{flex:1}
+.sy-in{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.9rem!important;font-weight:500}
+.symsg{font-size:.84rem;color:var(--muted);margin:12px 0 0;line-height:1.45}
+.symsg.bad{color:var(--neg)}
+.sychoice{margin-top:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.sychoice p{margin:0}.sychoice .note{text-align:left;margin:-2px 0 6px}
+.syqr{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px;background:#fff;border-radius:16px}
+.syqr svg{display:block;width:232px;height:232px}.syqr .note{color:#3a4249;text-align:center;margin:0}
 .hubnote{margin-top:40px;display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line);padding-top:16px}
 .hubnote div{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;color:var(--muted);font-weight:600;padding:6px 0}
 .hubnote b{color:var(--fg);font-weight:700}
@@ -843,6 +866,7 @@ html.locked{overflow:hidden}
 
 <script src="jspdf.umd.min.js"></script>
 <script src="jspdf.plugin.autotable.min.js"></script>
+<script src="sync.js"></script>
 <script>
 (function(){
 "use strict";
@@ -894,7 +918,8 @@ const px=()=>S.ctx==='cj'?'c':'';
 /* ---------- almacenamiento en el dispositivo (IndexedDB, con localStorage de reserva) ---------- */
 const KV={m:{},db:null};
 function kvGet(k){return Object.prototype.hasOwnProperty.call(KV.m,k)?KV.m[k]:null}
-function kvSet(k,v){KV.m[k]=v;
+function kvSet(k,v){const cambia=KV.m[k]!==v;kvSetRaw(k,v);if(cambia&&SYNC_KV.has(k))syncKvLocal(k)}
+function kvSetRaw(k,v){KV.m[k]=v;
   if(KV.db){try{const tx=KV.db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.onerror=()=>toast('No se ha podido guardar en el móvil.')}catch(e){toast('No se ha podido guardar en el móvil.')}}
   else{try{localStorage.setItem(k,v)}catch(e){toast('No se ha podido guardar en este navegador.')}}}
 function kvInit(){return new Promise(res=>{
@@ -904,7 +929,7 @@ function kvInit(){return new Promise(res=>{
   r.onerror=()=>{fromLS();res()};
   r.onsuccess=()=>{KV.db=r.result;try{const st=KV.db.transaction('kv').objectStore('kv'),q=st.openCursor();
     q.onsuccess=()=>{const c=q.result;if(c){KV.m[c.key]=c.value;c.continue()}else{
-      try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!(k in KV.m)){KV.m[k]=localStorage.getItem(k);kvSet(k,KV.m[k])}}}catch(e){}
+      try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!(k in KV.m)){KV.m[k]=localStorage.getItem(k);kvSetRaw(k,KV.m[k])}}}catch(e){}
       res()}};q.onerror=()=>{fromLS();res()}}catch(e){fromLS();res()}};
   setTimeout(res,3000);
 })}
@@ -1343,7 +1368,7 @@ function renderHub(){
   const oldest=pendTasks().slice(-1)[0];
   const soon=dSoon(),nx=bNext();
   $('#view').innerHTML=`<div class="hub screen">
-    <div class="date">${esc(cap(d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})))}</div>
+    <div class="hubtop"><div class="date">${esc(cap(d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})))}</div>${SY.on&&S.mode==='local'?syncPillHTML():''}</div>
     <h1>Mi día a día</h1><div class="greet">${greet}</div>
     <div class="apps">
       <button class="appbtn" data-act="open" data-app="gastos"><span class="tile">${ic('wallet')}</span><span class="nm">Presupuestos</span></button>
@@ -1365,7 +1390,8 @@ function renderHub(){
       ${oldest?`<div><span>La más antigua</span><b data-since="${oldest.creada}" data-short="1">hace ${dur(Date.now()-oldest.creada)}</b></div>`:''}
     </div>
     <button class="btn ghost full" style="margin-top:22px" data-act="backup">${ic('pdf')} Copia de seguridad</button>
-    <p class="note" style="margin-top:6px">${S.mode==='db'?'Tus datos se guardan en tu cuenta de Claude.':'Tus datos se guardan solo en este móvil. Haz una copia de vez en cuando.'}</p>`:''}
+    ${SY.on&&S.mode==='local'&&!syncVinculado()?`<button class="btn ghost full" style="margin-top:10px" data-act="sync:open">${ic('sync')} Sincronizar con alpha</button>`:''}
+    <p class="note" style="margin-top:6px">${S.mode==='db'?'Tus datos se guardan en tu cuenta de Claude.':syncVinculado()?'Tus datos se guardan en este móvil y se copian en alpha.':'Tus datos se guardan solo en este móvil. Haz una copia de vez en cuando.'}</p>`:''}
   </div>`;
 }
 function tgBarHTML(){
@@ -1869,7 +1895,7 @@ function fdbInit(){return new Promise(res=>{
 })}
 function ftx(stores,mode,fn){return new Promise((res,rej)=>{
   try{const t=FDB.db.transaction(stores,mode);const r=fn(t);t.oncomplete=()=>res(r&&'result' in r?r.result:undefined);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}catch(e){rej(e)}})}
-const fdb={
+const fdbRaw={
   all:s=>FDB.db?ftx([s],'readonly',t=>t.objectStore(s).getAll()).then(a=>a||[]):Promise.resolve([...FDB.mem[s].values()]),
   get:(s,id)=>FDB.db?ftx([s],'readonly',t=>t.objectStore(s).get(id)):Promise.resolve(FDB.mem[s].get(id)),
   put:(s,v)=>FDB.db?ftx([s],'readwrite',t=>t.objectStore(s).put(v)):Promise.resolve(FDB.mem[s].set(v.id,v)),
@@ -1877,6 +1903,14 @@ const fdb={
   clear:s=>FDB.db?ftx([s],'readwrite',t=>t.objectStore(s).clear()):Promise.resolve(FDB.mem[s].clear()),
   putDoc:(doc,body)=>FDB.db?ftx(['docs','pages'],'readwrite',t=>{t.objectStore('docs').put(doc);if(body)t.objectStore('pages').put({id:doc.id,...body})}):Promise.resolve((FDB.mem.docs.set(doc.id,doc),body&&FDB.mem.pages.set(doc.id,{id:doc.id,...body}))),
   delDoc:id=>FDB.db?ftx(['docs','pages'],'readwrite',t=>{t.objectStore('docs').delete(id);t.objectStore('pages').delete(id)}):Promise.resolve((FDB.mem.docs.delete(id),FDB.mem.pages.delete(id))),
+};
+/* Igual que fdbRaw, pero cada cambio queda anotado para la sincronización con alpha */
+const fdb={...fdbRaw,
+  put:(s,v)=>fdbRaw.put(s,v).then(r=>{syncMarcar(s,v.id,false);return r}),
+  del:(s,id)=>fdbRaw.del(s,id).then(r=>{syncMarcar(s,id,true);return r}),
+  clear:s=>fdbRaw.clear(s).then(r=>{syncBorrarTodo(s);return r}),
+  putDoc:(doc,body)=>fdbRaw.putDoc(doc,body).then(r=>{syncMarcar('docs',doc.id,false);if(body)syncMarcar('pages',doc.id,false);return r}),
+  delDoc:id=>fdbRaw.delDoc(id).then(r=>{syncMarcar('docs',id,true);syncMarcar('pages',id,true);return r}),
 };
 
 /* Capa a pantalla completa (código del billete, documento abierto, cámara) */
@@ -3793,10 +3827,348 @@ document.addEventListener('keydown',e=>{
   }
 });
 
+/* ================= SINCRONIZACIÓN CON ALPHA =================
+   Los datos siguen en este dispositivo. Si está vinculado, cada cambio
+   se copia en el servidor de casa (alpha) y se recogen los de los demás.
+   Sin vincular, la app funciona exactamente igual que antes. */
+const MS=window.MDDSync||null;
+const SY={on:!!MS&&!(window.claude&&window.claude.use),info:null,label:null,deferT:null,armed:false,
+  f:{url:'',token:'',msg:'',bad:false,busy:false,remoto:null,qr:''}};
+const SYNC_KV=new Set([LS,LSC,LST,LSTG,LSG,LSH,LSD]);
+ICONS.sync='<path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/>';
+function syncMarcar(c,id,borrado){if(SY.on)MS.marcar(c,id,borrado)}
+function syncBorrarTodo(c){if(SY.on)MS.marcarTodoBorrado(c)}
+const syncVinculado=()=>!!(SY.info&&SY.info.vinculado);
+/* ---- Apartados elemento a elemento ----
+   Cada apartado (tareas, regalos, despensa, presupuestos…) se guarda en el móvil como
+   un solo texto JSON. Para sincronizar, se trocea: cada elemento con id (una tarea, un
+   gasto, un producto…) es un registro propio de la colección "kv:<clave>", el orden de
+   cada lista va en "_orden:<ruta>" y los campos sueltos en "_meta:<ruta>". Así, si dos
+   dispositivos cambian elementos distintos del mismo apartado, se conservan los dos; si
+   cambian el mismo, gana el último. Al recibir, se vuelve a montar el JSON completo. */
+const KV_L={lista:1};
+const KV_PRES={obj:{months:{mapa:{obj:{ing:KV_L,gas:KV_L,apo:KV_L}}},cats:KV_L,anuales:KV_L}};
+const KV_ESQ={[LS]:KV_PRES,[LSC]:KV_PRES,[LST]:KV_L,[LSTG]:KV_L,[LSG]:{lista:{obj:{regalos:KV_L}}},[LSH]:KV_L,
+  [LSD]:{obj:{products:{lista:{obj:{units:KV_L}}},compra:KV_L,agua:KV_L,kit:KV_L}}};
+const KCOL=k=>'kv:'+k,KCLAVE=c=>c.slice(3);
+const SYK={c:{},b:{},sucias:new Set()};   // c: registros actuales (id -> JSON) · b: lo que tiene cargado la app
+const kvEnc=s=>encodeURIComponent(String(s)).replace(/\./g,'%2E');
+const kvHijo=(P,f)=>P?P+'.'+f:f;
+function kvFnv(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)}return (h>>>0).toString(36)}
+function kvTrocear(esq,v,P,out,fix){
+  const crudo=()=>out.set('='+P,v);
+  if(esq.lista){
+    if(!Array.isArray(v)||v.some(el=>!el||typeof el!=='object'||Array.isArray(el)))return crudo();
+    const sub=typeof esq.lista==='object'?esq.lista.obj:null,orden=[],usados=new Set(),rep=new Map();
+    for(const el of v){
+      if(el.id==null||el.id===''){   // sin id estable: se le da uno determinista y se guarda
+        const h='h'+kvFnv(JSON.stringify(el)),n=(rep.get(h)||0)+1;rep.set(h,n);el.id=n>1?h+'-'+n:h;fix.cambiado=true}
+      let id=kvEnc(el.id),n=1;while(usados.has(id))id=kvEnc(el.id)+'~'+(++n);usados.add(id);orden.push(id);
+      const d={...el};if(sub)for(const f in sub)delete d[f];
+      const EP=P+'#'+id;out.set(EP,d);
+      if(sub)for(const f in sub)if(f in el)kvTrocear(sub[f],el[f],kvHijo(EP,f),out,fix);
+    }
+    out.set('_orden:'+P,orden);return;
+  }
+  if(!v||typeof v!=='object'||Array.isArray(v))return crudo();
+  if(esq.mapa){out.set('_meta:'+P,{});for(const k of Object.keys(v))kvTrocear(esq.mapa,v[k],kvHijo(P,kvEnc(k)),out,fix);return}
+  if(esq.obj){const m={...v};for(const f in esq.obj)delete m[f];out.set('_meta:'+P,m);
+    for(const f in esq.obj)if(f in v)kvTrocear(esq.obj[f],v[f],kvHijo(P,f),out,fix);return}
+  crudo();
+}
+// Monta el apartado a partir de sus registros (no necesita el esquema: la forma va en los nombres)
+function kvComponer(recs){
+  const nodo=()=>({f:new Map(),e:new Map(),lista:false});const raiz=nodo();
+  const ir=P=>{let n=raiz;for(const t of P.match(/[.#]?[^.#]+/g)||[]){
+    if(t[0]==='#'){n.lista=true;const k=t.slice(1);if(!n.e.has(k))n.e.set(k,nodo());n=n.e.get(k)}
+    else{const k=t[0]==='.'?t.slice(1):t;if(!n.f.has(k))n.f.set(k,nodo());n=n.f.get(k)}}return n};
+  for(const [id,s] of recs){const v=typeof s==='string'?JSON.parse(s):s;
+    if(id.startsWith('_meta:'))ir(id.slice(6)).meta=v;
+    else if(id.startsWith('_orden:')){const n=ir(id.slice(7));n.orden=v;n.lista=true}
+    else if(id[0]==='=')ir(id.slice(1)).raw=v;
+    else ir(id).data=v}
+  const dec=k=>{try{return decodeURIComponent(k)}catch(e){return k}};
+  const montar=n=>{
+    if('raw' in n)return n.raw;
+    if(n.lista){const ids=(Array.isArray(n.orden)?n.orden:[]).filter(e=>n.e.has(e)&&'data' in n.e.get(e));
+      const resto=[...n.e.keys()].filter(e=>'data' in n.e.get(e)&&!ids.includes(e)).sort();
+      return [...ids,...resto].map(e=>{const c=n.e.get(e),o={...c.data};for(const [f,h] of c.f){const x=montar(h);if(x!==undefined)o[dec(f)]=x}return o})}
+    if(!('meta' in n)&&!n.f.size)return undefined;
+    const o={...(n.meta||{})};for(const [f,h] of n.f){const x=montar(h);if(x!==undefined)o[dec(f)]=x}return o};
+  return montar(raiz);
+}
+function kvRegistros(k,texto){
+  const out=new Map(),fix={};let v;try{v=JSON.parse(texto)}catch(e){return {recs:new Map(),fix}}
+  if(v==null)return {recs:new Map(),fix};
+  kvTrocear(KV_ESQ[k],v,'',out,fix);
+  return {recs:new Map([...out].map(([i,x])=>[i,JSON.stringify(x)])),fix};
+}
+// Al arrancar: trocea lo guardado y, si hacía falta, deja ya puestos los ids nuevos
+function syncKvPreparar(){
+  for(const k of SYNC_KV){const t=kvGet(k);if(t==null){SYK.c[k]=new Map();SYK.b[k]=new Map();continue}
+    const {recs,fix}=kvRegistros(k,t);SYK.c[k]=recs;SYK.b[k]=new Map(recs);
+    /* los ids nuevos NO se escriben aquí: sin vincular, lo guardado debe quedar igual que en la versión sin sincronización */}
+  // Formato anterior (apartado entero): cada elemento hereda la fecha del apartado
+  if(SY.on)MS.unaVez('kv-elementos-1',async()=>{for(const k of SYNC_KV)await MS.heredarVersion('kv',k,KCOL(k),[...SYK.c[k].keys()])});
+}
+// La app acaba de guardar el apartado k: se compara con lo que tenía cargado y se anota
+// solo lo que ha cambiado. Si mientras tanto llegó algo de otro dispositivo, se junta.
+function syncKvLocal(k){
+  if(!SY.on||!KV_ESQ[k])return;
+  const {recs:nuevo,fix}=kvRegistros(k,KV.m[k]);
+  const base=SYK.b[k]||new Map(),act=SYK.c[k]||(SYK.c[k]=new Map()),c=KCOL(k);
+  for(const [i,s] of nuevo)if(base.get(i)!==s){act.set(i,s);syncMarcar(c,i,false)}
+  for(const i of base.keys())if(!nuevo.has(i)&&act.has(i)){act.delete(i);syncMarcar(c,i,true)}
+  // Sin vincular no se reescribe nada (ni ids nuevos): se guarda exactamente lo que guardó la app
+  if(!syncVinculado()){SYK.c[k]=new Map(nuevo);SYK.b[k]=nuevo;return}
+  let junta=!!fix.cambiado;if(!junta)for(const [i,s] of act)if(nuevo.get(i)!==s){junta=true;break}
+  if(junta){kvSetRaw(k,JSON.stringify(kvComponer(act)));SYK.b[k]=new Map(act);syncRecargarKv([k]);syncRefrescar()}
+  else SYK.b[k]=nuevo;
+}
+function syncRecargarKv(ks){
+  const has=l=>l.some(k=>ks.includes(k));
+  if(has([LS,LSC]))loadLocal();
+  if(has([LST,LSTG]))loadTasksLocal();
+  if(has([LSG]))loadGiftsLocal();
+  if(has([LSH]))loadHouseLocal();
+  if(has([LSD])&&!dSaveT)dLoad();
+}
+const SY_ADAPT={nombre:'dia',colecciones:['billetes','docs','pages',...[...SYNC_KV].map(KCOL)],
+  async listar(c){
+    if(c.startsWith('kv:'))return [...(SYK.c[KCLAVE(c)]||new Map()).keys()];
+    if(!FDB.db)return [...FDB.mem[c].keys()];
+    return (await ftx([c],'readonly',t=>t.objectStore(c).getAllKeys()))||[]},
+  async leer(c,id){
+    if(c.startsWith('kv:')){const s=(SYK.c[KCLAVE(c)]||new Map()).get(id);return s==null?undefined:JSON.parse(s)}
+    const v=await fdbRaw.get(c,id);return v==null?undefined:v},
+  async aplicar(c,id,datos,borrado){
+    if(c.startsWith('kv:')){const k=KCLAVE(c);if(!SYNC_KV.has(k))return false;const m=SYK.c[k]||(SYK.c[k]=new Map());
+      if(borrado)m.delete(id);else m.set(id,JSON.stringify(datos));SYK.sucias.add(k);return true}
+    if(borrado){await fdbRaw.del(c,id);return true}
+    if(!datos||typeof datos!=='object'||datos.id!==id)return false;
+    await fdbRaw.put(c,datos);return true},
+  async despues(l){
+    const ks=[...SYK.sucias];SYK.sucias.clear();
+    for(const k of ks){const v=kvComponer(SYK.c[k]);kvSetRaw(k,v===undefined?'null':JSON.stringify(v));SYK.b[k]=new Map(SYK.c[k])}
+    syncRecargarKv(ks);
+    const has=c=>l.some(x=>x.c===c);
+    if(has('billetes'))await bLoad();
+    if(has('docs')||has('pages')){await oLoad();if(DO.view&&!DO.docs.some(d=>d.id===DO.view.id)&&LY.kind)layerClose()}
+    syncRefrescar();
+  },
+  // copia de lo que había antes de vincular (red de seguridad)
+  async respaldo(){const o={};for(const k of SYNC_KV){const t=kvGet(k);if(t!=null)o[k]=t}return o},
+  // apartados enteros que subieron versiones anteriores de la app
+  legado:{coleccion:'kv',convertir(x){
+    if(!SYNC_KV.has(x.id)||typeof x.datos!=='string')return [];
+    const {recs}=kvRegistros(x.id,x.datos);
+    return [...recs].map(([id,s])=>({coleccion:KCOL(x.id),id,updatedAt:x.updatedAt,deviceId:x.deviceId,borrado:false,datos:JSON.parse(s)}))}},
+};
+function syncOcupado(){
+  if(!$('#sheet').hidden&&!(SH&&SH.kind==='sync'))return true;
+  if(LY.kind)return true;
+  const a=document.activeElement;return !!(a&&a.closest&&a.closest('#view')&&a.matches('input,textarea,select'));
+}
+function syncRefrescar(){clearTimeout(SY.deferT);if(!S.ready)return;if(syncOcupado()){SY.deferT=setTimeout(syncRefrescar,1500);return}render()}
+function syncLabel(i){
+  if(!i||!i.vinculado)return null;
+  const n=i.pendientes;
+  switch(i.estado){
+    case 'ok':return {t:'Sincronizado',k:'ok'};
+    case 'pend':return {t:n?`Pendientes (${n})`:'Sincronizado',k:n?'':'ok'};
+    case 'offline':return {t:n?`Sin conexión · ${n} pendientes`:'Sin conexión',k:'off'};
+    case 'clave':return {t:'Clave no válida',k:'bad'};
+    case 'error':return {t:'alpha no responde',k:'bad'};
+    case 'sync':return SY.label?{...SY.label,busy:true}:{t:'Sincronizando',k:'',busy:true};
+  }
+  return {t:'Sincronizado',k:'ok'};
+}
+function syncPillHTML(){const l=syncLabel(SY.info);if(!l)return '';
+  return `<button type="button" class="syncpill ${l.k}${l.busy?' busy':''}" id="syncPill" data-act="sync:open" aria-label="Sincronización: ${esc(l.t)}"><i></i>${esc(l.t)}</button>`}
+const syncHace=ms=>{if(!ms)return 'todavía no';const s=(Date.now()-ms)/1000;if(s<60)return 'hace un momento';if(s<3600)return 'hace '+Math.floor(s/60)+' min';if(s<86400)return 'hace '+Math.floor(s/3600)+' h';return new Date(ms).toLocaleDateString('es-ES',{day:'numeric',month:'short'})};
+function syncEstado(i){
+  SY.info=i;const l=syncLabel(i);if(l&&i.estado!=='sync')SY.label=l;
+  const p=$('#syncPill');if(p)p.outerHTML=syncPillHTML();
+  else if(S.app==='hub'&&S.ready&&i.vinculado&&!syncOcupado())renderHub();
+  if(SH&&SH.kind==='sync'){const st=$('#syStatus');if(st)st.innerHTML=syncStatusHTML();else syncSheet()}
+}
+function syncStatusHTML(){
+  const i=SY.info||{},l=syncLabel(i)||{t:'',k:''};
+  let h=`<div class="systat"><span class="syncpill ${l.k}${l.busy?' busy':''}"><i></i>${esc(l.t)}</span><span class="sylast">Última sincronización: ${esc(syncHace(i.ultimo))}</span></div>`;
+  if(i.estado==='offline')h+=`<p class="symsg">No se llega a alpha. Los cambios se guardan aquí y se mandarán solos cuando vuelva la conexión. Comprueba que Tailscale está encendido.</p>`;
+  if(i.estado==='clave')h+=`<p class="symsg bad">alpha no acepta la clave. Puede que se haya creado una nueva: desvincula y vuelve a vincular con la clave actual.</p>`;
+  if(i.estado==='error')h+=`<p class="symsg bad">alpha ha respondido con un error${i.error?': '+esc(i.error):''}. Se volverá a intentar.</p>`;
+  if(i.grandes)h+=`<p class="symsg">${i.grandes} ${i.grandes===1?'archivo es demasiado grande':'archivos son demasiado grandes'} (más de 45 MB) y no se sincroniza${i.grandes===1?'':'n'}.</p>`;
+  return h;
+}
+function syncSheet(){
+  const i=SY.info||{},F=SY.f;SH={kind:'sync'};
+  let h=`<div class="grab"></div><div class="sh"><h2>Sincronizar con alpha</h2><button type="button" class="round" data-act="close" aria-label="Cerrar">${ic('x')}</button></div>`;
+  if(i.vinculado){
+    h+=`<div id="syStatus">${syncStatusHTML()}</div>
+    <div class="syurl"><span>Servidor</span><code>${esc(i.url)}</code></div>
+    <div class="syacts">
+      <button class="btn white full" data-act="sync:now">${ic('sync')} Sincronizar ahora</button>
+      <button class="btn full" data-act="sync:qr">Vincular otro dispositivo</button>
+      ${F.qr?`<div class="syqr">${F.qr}<p class="note">En el otro dispositivo (con Tailscale encendido): Sincronizar con alpha › Escanear QR. Lleva la clave: no lo compartas.</p></div>`:''}
+      <button class="btn danger full${SY.armed?' armed':''}" data-act="sync:unlink">${SY.armed?'Pulsa otra vez para desvincular':'Desvincular este dispositivo'}</button>
+    </div>
+    <p class="note" style="text-align:left;margin-top:12px">Al desvincular, los datos se quedan en este dispositivo y en alpha; solo se dejan de copiar. Trabajo no se sincroniza: sigue solo en cada dispositivo.</p>`;
+  }else{
+    h+=`<p class="empty" style="padding:6px 0 2px;text-align:left">Tus datos seguirán en este dispositivo y además se copiarán en alpha, tu ordenador de casa. Así tienes lo mismo en el móvil y en el PC, y funciona igual sin conexión.</p>
+    <label class="field"><span>Dirección de alpha</span><input class="inp sy-in" id="syUrl" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://alpha.xxxx.ts.net:8443/mdd" value="${esc(F.url)}"></label>
+    <label class="field"><span>Clave</span><input class="inp sy-in" id="syTok" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="La que muestra alpha al instalar" value="${esc(F.token)}"></label>
+    <button class="btn full" style="margin-top:12px" data-act="sync:scan" ${F.busy?'disabled':''}>${ic('camera')} Escanear QR</button>
+    <div class="syacts row">
+      <button class="btn" data-act="sync:test" ${F.busy?'disabled':''}>Probar conexión</button>
+      <button class="btn white" data-act="sync:link" ${F.busy?'disabled':''}>Vincular</button>
+    </div>
+    ${F.msg?`<p class="symsg${F.bad?' bad':''}">${F.msg}</p>`:''}
+    ${F.remoto!=null?`<div class="panel sychoice"><p><b>alpha ya tiene datos</b> de otro dispositivo (${F.remoto} ${F.remoto===1?'registro':'registros'}). ¿Qué hacemos con lo que hay en este?</p>
+      <button class="btn white full" data-act="sync:linkAlpha" ${F.busy?'disabled':''}>Usar lo de alpha</button>
+      <p class="note">Recomendado si este dispositivo es nuevo. Lo que solo esté aquí (billetes, documentos…) se sube igualmente.</p>
+      <button class="btn full" data-act="sync:linkJuntar" ${F.busy?'disabled':''}>Juntar con lo de este dispositivo</button>
+      <p class="note">Se juntan los elementos de los dos (tareas, gastos, productos…). Si el mismo elemento está en los dos, se queda el cambiado más recientemente; uno que no hayas tocado desde que se actualizó la app cuenta como más antiguo.</p></div>`:''}
+    <p class="note" style="text-align:left;margin-top:12px">Hace falta Tailscale encendido en este dispositivo. Si el navegador pregunta si puede acceder a dispositivos de tu red local, pulsa Permitir.</p>`;
+  }
+  $('#sheet').innerHTML=h;openSheet();
+}
+function syncLeerForm(){const u=$('#syUrl'),t=$('#syTok');if(u)SY.f.url=u.value.trim();if(t)SY.f.token=t.value.trim()}
+function syncErrorTexto(e){
+  const t=e&&e.tipo;
+  if(t==='url')return 'Escribe la dirección de alpha.';
+  if(t==='clave')return e.message==='Falta la clave'?'Escribe la clave.':'alpha responde, pero la clave no es correcta.';
+  if(t==='red')return 'No se llega a alpha. Comprueba que Tailscale está encendido en este dispositivo y que la dirección es la que te dio alpha.';
+  return 'alpha ha respondido con un error'+(e&&e.message?': '+esc(e.message):'')+'.';
+}
+async function syncProbar(){
+  syncLeerForm();const F=SY.f;F.busy=true;F.msg='Probando…';F.bad=false;F.remoto=null;syncSheet();
+  let r=null;try{r=await MS.probar(F.url,F.token);F.msg=`Conectado con alpha. Tiene ${r.registros} ${r.registros===1?'registro guardado':'registros guardados'}.`}
+  catch(e){F.msg=syncErrorTexto(e);F.bad=true}
+  F.busy=false;if(SH&&SH.kind==='sync')syncSheet();return r;
+}
+async function syncVincular(modo){
+  syncLeerForm();const F=SY.f;
+  if(!modo){const r=await syncProbar();if(!r)return;if(r.registros>0){F.remoto=r.registros;F.msg='';syncSheet();return}modo='juntar'}
+  F.busy=true;F.msg='Vinculando y subiendo tus datos… No cierres la app.';F.bad=false;syncSheet();
+  try{await MS.vincular(F.url,F.token,modo);SY.f={url:'',token:'',msg:'',bad:false,busy:false,remoto:null,qr:''};toast('Vinculado con alpha');if(SH&&SH.kind==='sync')syncSheet();render()}
+  catch(e){F.busy=false;F.msg=syncErrorTexto(e);F.bad=true;if(SH&&SH.kind==='sync')syncSheet()}
+}
+async function syncQR(){
+  const i=SY.info;if(!i||!i.vinculado)return;
+  if(SY.f.qr){SY.f.qr='';syncSheet();return}
+  try{const cfg=await syncCfg();const Z=await loadZX();
+    const data=btoa(unescape(encodeURIComponent(JSON.stringify({u:cfg.url,t:cfg.token})))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    const link=location.origin+location.pathname+'#vincular='+data;
+    const svg=new Z.BrowserQRCodeSvgWriter().write(link,232,232);svg.setAttribute('role','img');svg.setAttribute('aria-label','Código QR para vincular');
+    SY.f.qr=svg.outerHTML;syncSheet()}
+  catch(e){toast('No se ha podido crear el código QR.')}
+}
+async function syncCfg(){const c=await MS.config();if(!c)throw new Error('cfg');return c}
+function syncLeerEnlace(){
+  const m=/^#vincular=([A-Za-z0-9_-]+)$/.exec(location.hash||'');if(!m)return false;
+  try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}
+  try{let b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';const o=JSON.parse(decodeURIComponent(escape(atob(b))));
+    if(o&&typeof o.u==='string'&&typeof o.t==='string'){SY.f.url=o.u;SY.f.token=o.t;SY.f.msg='Datos de vinculación cargados. Pulsa Vincular.';return true}}catch(e){}
+  return false;
+}
+/* ---- Escanear el QR de vinculación con el lector local (ZXing / BarcodeDetector) ----
+   Solo rellena la dirección y la clave: no abre ninguna dirección. */
+const SYS={stream:null,raf:0,busy:false,det:null,zx:null,cnv:null};
+function syncLeerTexto(t){
+  t=String(t||'').trim();let o=null;
+  const m=/[#?&]vincular=([A-Za-z0-9_-]+)/.exec(t);
+  try{if(m){let b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';o=JSON.parse(decodeURIComponent(escape(atob(b))))}
+    else if(t[0]==='{')o=JSON.parse(t)}catch(e){return null}
+  if(!o||typeof o.u!=='string'||typeof o.t!=='string'||o.t.length<20)return null;
+  let u;try{u=new URL(MS.normalizarURL(o.u))}catch(e){return null}
+  if(!/^https?:$/.test(u.protocol))return null;
+  return {url:MS.normalizarURL(o.u),token:o.t.trim(),host:u.host};
+}
+async function syncZx(){const Z=await loadZX();const h=new Map();h.set(Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.QR_CODE]);h.set(Z.DecodeHintType.TRY_HARDER,true);const r=new Z.MultiFormatReader();r.setHints(h);return {Z,r}}
+function syncZxLeer(zx,cnv){try{return String(zx.r.decode(new zx.Z.BinaryBitmap(new zx.Z.HybridBinarizer(new zx.Z.HTMLCanvasElementLuminanceSource(cnv)))).getText()||'')}catch(e){return ''}finally{try{zx.r.reset()}catch(e){}}}
+function syncScanStop(){cancelAnimationFrame(SYS.raf);SYS.raf=0;if(SYS.stream){SYS.stream.getTracks().forEach(t=>{try{t.stop()}catch(e){}});SYS.stream=null}SYS.busy=false}
+function syncScanOk(texto){
+  const r=syncLeerTexto(texto);
+  if(!r){const m=$('#syScanMsg');if(m)m.textContent='Ese código no es de vinculación con alpha.';return false}
+  try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}
+  layerClose();SY.f.url=r.url;SY.f.token=r.token;SY.f.bad=false;SY.f.remoto=null;
+  SY.f.msg='Leído: '+esc(r.host)+'. Comprueba que es tu alpha y pulsa Vincular.';syncSheet();return true;
+}
+async function syncScanAbrir(){
+  syncLeerForm();
+  layerShow(`<div class="d-scan" role="dialog" aria-modal="true" aria-label="Escanear código QR">
+    <video id="syVid" playsinline muted autoplay></video>
+    <div class="d-shade"><div class="d-frame" style="aspect-ratio:1/1;width:min(70vw,320px)"><i></i></div></div>
+    <div class="d-sbar"><button class="d-sround" data-act="sync:scanClose" data-back aria-label="Cerrar">${ic('x')}</button><span>Código de vinculación</span><span style="width:44px"></span></div>
+    <div class="d-sfoot"><p id="syScanMsg">Apunta al código QR que muestra tu otro dispositivo en «Vincular otro dispositivo».</p>
+      <div class="d-sacts" style="grid-template-columns:1fr"><label class="btn">${ic('image')} Leer de una foto<input type="file" accept="image/*" data-syncqr="1" hidden></label></div></div>
+  </div>`,'sy-scan',syncScanStop);
+  const msg=t=>{const m=$('#syScanMsg');if(m)m.textContent=t};
+  try{
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('nocam');
+    const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+    if(LY.kind!=='sy-scan'){st.getTracks().forEach(t=>t.stop());return}
+    SYS.stream=st;const v=$('#syVid');v.srcObject=st;try{await v.play()}catch(e){}
+    SYS.det=null;try{if('BarcodeDetector' in window&&(await window.BarcodeDetector.getSupportedFormats()).includes('qr_code'))SYS.det=new window.BarcodeDetector({formats:['qr_code']})}catch(e){}
+    if(!SYS.det)SYS.zx=SYS.zx||await syncZx();
+    let last=0;
+    const step=async ts=>{
+      if(LY.kind!=='sy-scan'||!SYS.stream)return;SYS.raf=requestAnimationFrame(step);
+      if(SYS.busy||ts-last<(SYS.det?150:300))return;last=ts;
+      const v=$('#syVid');if(!v||v.readyState<2||!v.videoWidth)return;
+      SYS.busy=true;let t='';
+      try{if(SYS.det){const r=await SYS.det.detect(v);t=r&&r[0]?String(r[0].rawValue||''):''}
+        else{const W=v.videoWidth,H=v.videoHeight,s=Math.round(Math.min(W,H)*.8),k=Math.min(1,800/s);
+          SYS.cnv=SYS.cnv||document.createElement('canvas');SYS.cnv.width=SYS.cnv.height=Math.round(s*k);
+          SYS.cnv.getContext('2d',{willReadFrequently:true}).drawImage(v,(W-s)/2,(H-s)/2,s,s,0,0,SYS.cnv.width,SYS.cnv.height);t=syncZxLeer(SYS.zx,SYS.cnv)}}catch(e){}
+      SYS.busy=false;
+      if(t&&LY.kind==='sy-scan')syncScanOk(t);
+    };
+    SYS.raf=requestAnimationFrame(step);
+  }catch(e){
+    msg(e&&e.name==='NotAllowedError'?'No hay permiso para usar la cámara. Puedes leerlo de una foto.':'No se puede abrir la cámara aquí. Puedes leerlo de una foto.');
+    const f=document.querySelector('.d-scan');if(f)f.classList.add('nocam');
+  }
+}
+async function syncScanFoto(input){
+  const f=input.files&&input.files[0];input.value='';if(!f)return;
+  const msg=t=>{const m=$('#syScanMsg');if(m)m.textContent=t};msg('Leyendo la foto…');
+  try{const img=await imgFromFile(f);const zx=SYS.zx||(SYS.zx=await syncZx());
+    for(const lado of [1400,900,2000]){const t=syncZxLeer(zx,fitCanvas(img,lado));if(t){if(syncScanOk(t))return;else return}}
+    msg('No se ve ningún código QR en esa foto.')}
+  catch(e){msg('No se ha podido leer la foto.')}
+}
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.syncqr)syncScanFoto(e.target)});
+SECT.sync={click(a,b){
+  if(a!=='unlink'&&SY.armed){SY.armed=false}
+  switch(a){
+    case 'open':SY.armed=false;syncSheet();if(syncVinculado())MS.sincronizar();break;
+    case 'test':syncProbar();break;
+    case 'link':syncVincular();break;
+    case 'linkAlpha':syncVincular('alpha');break;
+    case 'linkJuntar':syncVincular('juntar');break;
+    case 'now':MS.sincronizar();break;
+    case 'qr':syncQR();break;
+    case 'scan':syncScanAbrir();break;
+    case 'scanClose':layerClose();break;
+    case 'unlink':if(!SY.armed){SY.armed=true;syncSheet();break}
+      SY.armed=false;MS.desvincular().then(()=>{SY.f.qr='';toast('Este dispositivo ya no se sincroniza');syncSheet();render()});break;
+  }
+}};
+const SY_ENLACE=SY.on&&syncLeerEnlace();
+// Trabajo NO se sincroniza por ahora (ver SYNC_TRABAJO en trabajo.html)
+if(SY.on){MS.registrar(SY_ADAPT);MS.iniciar();MS.onEstado(syncEstado)}
+function syncArrancar(){
+  if(!SY.on)return;
+  MS.listo.then(()=>{SY.info=MS.info();if(S.app==='hub')renderHub();MS.arrancar();if(SY_ENLACE)syncSheet()});
+}
+
 /* ---------- arranque ---------- */
 async function init(){
   render();
   await kvInit();
+  try{syncKvPreparar()}catch(e){console.warn('sync',e)}
   await fdbInit();await Promise.all([bLoad(),oLoad()]);dLoad();try{bInitLists()}catch(e){}backInit();
   const C=window.claude;let user=null,db=null;
   if(!(C&&C.use)){
@@ -3810,7 +4182,7 @@ async function init(){
     col=db.collection('data/users/'+uidv);S.mode='db';
     col.onSnapshot(snap=>{applySnap(snap);applyTasks(snap);applyGifts(snap);applyHouse(snap);S.ready=true;render()},
       err=>{toast('No se pueden cargar tus datos ('+((err&&err.code)||'error')+').');if(!S.ready){S.mode='local';loadLocal();loadTasksLocal();loadGiftsLocal();loadHouseLocal();S.ready=true;render()}});
-  }else{S.mode='local';loadLocal();loadTasksLocal();loadGiftsLocal();loadHouseLocal();S.ready=true;render()}
+  }else{S.mode='local';loadLocal();loadTasksLocal();loadGiftsLocal();loadHouseLocal();S.ready=true;render();syncArrancar()}
 }
 window.addEventListener('error',e=>{try{toast('Algo ha fallado: '+(e.message||'error desconocido'))}catch(_){}});
 init();

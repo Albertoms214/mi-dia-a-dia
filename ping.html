@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A0E11">
+<meta name="robots" content="noindex">
+<title>Probar conexión con alpha</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--bg:#0A0E11;--s1:#12181C;--s2:#1A2228;--line:#222C33;--fg:#ECF1F4;--muted:#8C99A4;--dim:#5E6B75;--neg:#FF8A7A;--f:"Manrope","Segoe UI",system-ui,sans-serif;--m:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 var(--f);padding:max(28px,env(safe-area-inset-top)) 18px 40px}
+main{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+h1{margin:0;font-size:1.7rem;font-weight:800;letter-spacing:-.03em}
+p{margin:0;color:var(--muted);font-size:.9rem}
+label{display:flex;flex-direction:column;gap:6px}
+label span{font-size:.72rem;font-weight:800;letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
+input{background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--fg);font:500 .9rem var(--m);width:100%}
+button{font:700 1rem var(--f);border-radius:14px;padding:13px 16px;border:1px solid var(--fg);background:var(--fg);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.5}
+ol{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+li b{font-weight:700;text-align:right}
+li .ok{color:var(--fg)}li .no{color:var(--neg)}li .esp{color:var(--dim)}
+pre{margin:0;font:.78rem/1.5 var(--m);color:var(--muted);white-space:pre-wrap;word-break:break-all;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:12px}
+a{color:var(--muted)}
+</style>
+</head><body>
+<main>
+  <h1>Probar conexión</h1>
+  <p>Comprueba si este navegador llega a alpha antes de vincular. Si Chrome pregunta si la página puede acceder a dispositivos de tu red local, pulsa Permitir.</p>
+  <label><span>Dirección de alpha</span><input id="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://alpha.xxxx.ts.net:8443/mdd"></label>
+  <label><span>Clave (opcional)</span><input id="tok" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Para probar también la clave"></label>
+  <button id="go">Probar</button>
+  <ol id="res"></ol>
+  <pre id="log" hidden></pre>
+  <p><a href="./">Volver a Mi día a día</a></p>
+</main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const q=new URLSearchParams(location.search);
+$('#url').value=q.get('url')||'';
+const norm=u=>{u=String(u||'').trim();if(u&&!/^https?:\/\//i.test(u))u='https://'+u;return u.replace(/\/+$/,'').replace(/\/api$/,'')};
+const fila=(t,est,txt)=>{const li=document.createElement('li');li.innerHTML='<span></span><b></b>';li.firstChild.textContent=t;const b=li.lastChild;b.className=est;b.textContent=txt;$('#res').appendChild(li);return b};
+const log=t=>{const p=$('#log');p.hidden=false;p.textContent+=t+'\n'};
+async function probar(){
+  const url=norm($('#url').value),tok=$('#tok').value.trim();
+  $('#res').innerHTML='';$('#log').textContent='';$('#log').hidden=true;
+  if(!url){fila('Dirección','no','Falta');return}
+  $('#go').disabled=true;
+  fila('Origen de esta página','esp',location.origin);
+  fila('Conexión del dispositivo','esp',navigator.onLine?'Con red':'Sin red');
+  const t0=performance.now();
+  let b=fila('Ping (sin clave)','esp','Probando…');
+  try{
+    const r=await fetch(url+'/api/ping',{cache:'no-store',mode:'cors',credentials:'omit'});
+    const j=await r.json().catch(()=>null);
+    const ms=Math.round(performance.now()-t0);
+    if(r.ok&&j&&j.ok){b.className='ok';b.textContent='Responde en '+ms+' ms'}else{b.className='no';b.textContent='Error '+r.status}
+    log('GET /api/ping → '+r.status+' '+JSON.stringify(j));
+  }catch(e){
+    b.className='no';b.textContent='No llega';
+    log('GET /api/ping → '+(e&&e.name)+': '+(e&&e.message));
+    log('Causas habituales: Tailscale apagado en este dispositivo, dirección mal escrita, HTTPS sin activar en Tailscale, permiso de red local denegado o servidor parado.');
+  }
+  if(tok){
+    b=fila('Clave','esp','Probando…');
+    try{
+      const r=await fetch(url+'/api/estado',{cache:'no-store',mode:'cors',credentials:'omit',headers:{Authorization:'Bearer '+tok}});
+      const j=await r.json().catch(()=>null);
+      if(r.status===401){b.className='no';b.textContent='No es correcta'}
+      else if(r.ok&&j&&j.ok){b.className='ok';b.textContent='Correcta · '+j.registros+' registros'}
+      else{b.className='no';b.textContent='Error '+r.status}
+      log('GET /api/estado → '+r.status);
+    }catch(e){b.className='no';b.textContent='No llega';log('GET /api/estado → '+(e&&e.name)+': '+(e&&e.message)+' (si el ping sí llega, suele ser CORS o el permiso de red local)')}
+  }
+  $('#go').disabled=false;
+}
+$('#go').addEventListener('click',probar);
+$('#url').addEventListener('keydown',e=>{if(e.key==='Enter')probar()});
+if(q.get('url'))probar();
+</script>
+</body></html>
