@@ -4195,30 +4195,38 @@ async function mpImportar(manual){
     if(!r.ok)throw new Error('alpha ha respondido '+r.status);
     const j=await r.json();
     let vistos={};try{vistos=JSON.parse(kvGet(MP_VISTOS)||'{}')||{}}catch(e){}
-    const prev=S.ctx;S.ctx='main';const tocados=new Set();let nuevos=0,cambiados=0,quitados=0;
+    const prev=S.ctx;const tocados=new Set();let nuevos=0,cambiados=0,quitados=0;
+    const clave=(c,ym)=>c+'|'+ym;
     try{
       for(const p of j.pagos||[]){
         if(p.prueba)continue;
-        const id='mp'+String(p.uid).replace(/[^a-z0-9]/gi,'').slice(0,20),mio=r2(mpMio(p)/100);
-        let ex=null,exYm=null;
-        for(const ym in S.months){const g=S.months[ym].gas.find(x=>x.id===id);if(g){ex=g;exYm=ym;break}}
+        const id='mp'+String(p.uid).replace(/[^a-z0-9]/gi,'').slice(0,20);
+        const dest=p.estado==='conjunto'?'cj':'main';
+        const mio=r2((dest==='cj'?p.importe:mpMio(p))/100);
+        let ex=null,exYm=null,exCtx=null;
+        for(const c of ['main','cj']){S.ctx=c;for(const ym in S.months){const g=S.months[ym].gas.find(x=>x.id===id);if(g){ex=g;exYm=ym;exCtx=c;break}}if(ex)break}
         if(ex){
           if(!(vistos[p.uid]<p.updated_ts))continue;                 // sin cambios desde la última vez
-          if(mio<=0){S.months[exYm].gas=S.months[exYm].gas.filter(x=>x.id!==id);tocados.add(exYm);quitados++}
-          else if(ex.importe!==mio){ex.importe=mio;tocados.add(exYm);cambiados++}
+          if(mio<=0||exCtx!==dest){                                    // ya no es de este presupuesto: se quita (y se pasa al otro si toca)
+            S.ctx=exCtx;S.months[exYm].gas=S.months[exYm].gas.filter(x=>x.id!==id);tocados.add(clave(exCtx,exYm));
+            if(mio>0&&exCtx!==dest){S.ctx=dest;ex.importe=mio;ex.cat=mpCat(p);month(exYm).gas.push(ex);tocados.add(clave(dest,exYm));cambiados++}
+            else quitados++;
+          }
+          else if(ex.importe!==mio){ex.importe=mio;tocados.add(clave(exCtx,exYm));cambiados++}
           vistos[p.uid]=p.updated_ts;
         }else{
           if(vistos[p.uid]!==undefined){continue}                     // ya se importó y lo borraste a mano: no se vuelve a crear
           if(mio>0){
+            S.ctx=dest;
             const d=new Date(p.ts),fecha=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),ym=fecha.slice(0,7);
             const parcial=p.estado==='me_deben';
             month(ym).gas.push({id,concepto:(p.comercio||'Pago con tarjeta')+(parcial?' (mi parte)':''),importe:mio,cat:mpCat(p),fecha,t:p.ts,mp:1});
-            tocados.add(ym);nuevos++;
+            tocados.add(clave(dest,ym));nuevos++;
           }
           vistos[p.uid]=p.updated_ts;
         }
       }
-      for(const ym of tocados)saveMonth(ym);
+      for(const k of tocados){const [c,ym]=k.split('|');S.ctx=c;saveMonth(ym)}
     }finally{S.ctx=prev}
     kvSet(MP_VISTOS,JSON.stringify(vistos));
     MP.ult=Date.now();MP.bad=false;
@@ -4235,7 +4243,7 @@ function mpHTML(){
   <label class="field"><span>Clave de Mis Pagos</span><input class="inp" id="mpTok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(c.token||'')}"></label>
   <button class="btn white full" data-act="mp:save">${ic('sync')} Guardar y traer pagos</button>
   ${MP.msg?`<p class="note" style="${MP.bad?'color:#FF9A8B':''}">${esc(MP.msg)}</p>`:''}
-  <p class="note">Entra solo tu parte de cada pago: lo que es tuyo y, en los compartidos, lo que no te deben. Se actualiza al abrir la app.</p></section>`;
+  <p class="note">Entra solo tu parte de cada pago: lo que es tuyo y, en los compartidos, lo que no te deben. Los marcados como conjuntos van a Presupuestos conjuntos por su importe completo. Se actualiza al abrir la app.</p></section>`;
 }
 SECT.mp={click(a){
   if(a==='save'){const u=($('#mpUrl')||{}).value||'',t=(($('#mpTok')||{}).value||'').trim();
