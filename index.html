@@ -1118,6 +1118,7 @@ function viewAjustes(){
   h+=`<section class="sec"><div class="sec-h"><h2>PDF</h2></div><div style="display:flex;gap:8px;flex-wrap:wrap">
     <button class="btn" style="flex:1" data-act="pdfMes" ${dl?'':'disabled'}>${ic('pdf')} ${ymLabel(S.ym)}</button>
     <button class="btn" style="flex:1" data-act="pdfAno" ${dl?'':'disabled'}>${ic('pdf')} Año ${S.year}</button></div></section>`;
+  if(S.ctx!=='cj')h+=mpHTML();
   h+=`<p class="note">${S.mode==='db'?'Tus datos se guardan en tu cuenta y solo tú puedes verlos.':'Tus datos se guardan solo en este navegador.'}</p>`;
   return h;
 }
@@ -4164,6 +4165,84 @@ function syncArrancar(){
   MS.listo.then(()=>{SY.info=MS.info();if(S.app==='hub')renderHub();MS.arrancar();if(SY_ENLACE)syncSheet()});
 }
 
+
+/* ---------- Mis Pagos → Presupuestos ----------
+   Los pagos que aceptas en la app Mis Pagos (alpha) aparecen solos como gastos.
+   Solo se importa tu parte: un pago "Es mío" entero; uno "Me deben", lo que no te deben. */
+const MP_CFG='mispagos-cfg',MP_VISTOS='mispagos-vistos';
+const MP={busy:false,msg:'',bad:false,ult:0};
+const MP_CAT={'Supermercado':'comida','Restaurantes y bares':'comida','Gasolina':'transporte','Transporte':'viajes','Viajes':'viajes',
+  'Compras':'compras','Ocio':'ocio','Suscripciones':'ocio','Casa':'casa','Salud':'salud'};
+function mpCfg(){try{return JSON.parse(kvGet(MP_CFG)||'null')||{}}catch(e){return {}}}
+function mpBase(){const c=mpCfg();if(c.url)return c.url.trim().replace(/\/+$/,'');
+  const i=SY&&SY.info;if(i&&i.url)return i.url.replace(/\/+$/,'').replace(/\/mdd$/,'')+'/pagos';return ''}
+function mpMio(p){
+  if(p.estado==='aceptado')return p.importe;
+  if(p.estado==='me_deben'&&p.resto_mio)return p.importe-(p.deben==null?p.importe:p.deben);
+  return 0}
+function mpCat(p){
+  let id=MP_CAT[p.categoria];
+  if(!id&&p.comercio)id=suggestCat(p.comercio);
+  return S.cats.some(c=>c.id===id)?id:'otros'}
+async function mpImportar(manual){
+  const c=mpCfg(),base=mpBase();
+  if(!base||!c.token){if(manual){MP.msg='Falta la dirección o la clave de Mis Pagos.';MP.bad=true}return}
+  if(MP.busy||!S.ready)return;
+  MP.busy=true;
+  try{
+    const r=await fetch(base+'/api/pagos',{headers:{Authorization:'Bearer '+c.token},cache:'no-store',mode:'cors',credentials:'omit'});
+    if(r.status===401)throw new Error('La clave no es correcta');
+    if(!r.ok)throw new Error('alpha ha respondido '+r.status);
+    const j=await r.json();
+    let vistos={};try{vistos=JSON.parse(kvGet(MP_VISTOS)||'{}')||{}}catch(e){}
+    const prev=S.ctx;S.ctx='main';const tocados=new Set();let nuevos=0,cambiados=0,quitados=0;
+    try{
+      for(const p of j.pagos||[]){
+        if(p.prueba)continue;
+        const id='mp'+String(p.uid).replace(/[^a-z0-9]/gi,'').slice(0,20),mio=r2(mpMio(p)/100);
+        let ex=null,exYm=null;
+        for(const ym in S.months){const g=S.months[ym].gas.find(x=>x.id===id);if(g){ex=g;exYm=ym;break}}
+        if(ex){
+          if(!(vistos[p.uid]<p.updated_ts))continue;                 // sin cambios desde la última vez
+          if(mio<=0){S.months[exYm].gas=S.months[exYm].gas.filter(x=>x.id!==id);tocados.add(exYm);quitados++}
+          else if(ex.importe!==mio){ex.importe=mio;tocados.add(exYm);cambiados++}
+          vistos[p.uid]=p.updated_ts;
+        }else{
+          if(vistos[p.uid]!==undefined){continue}                     // ya se importó y lo borraste a mano: no se vuelve a crear
+          if(mio>0){
+            const d=new Date(p.ts),fecha=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),ym=fecha.slice(0,7);
+            const parcial=p.estado==='me_deben';
+            month(ym).gas.push({id,concepto:(p.comercio||'Pago con tarjeta')+(parcial?' (mi parte)':''),importe:mio,cat:mpCat(p),fecha,t:p.ts,mp:1});
+            tocados.add(ym);nuevos++;
+          }
+          vistos[p.uid]=p.updated_ts;
+        }
+      }
+      for(const ym of tocados)saveMonth(ym);
+    }finally{S.ctx=prev}
+    kvSet(MP_VISTOS,JSON.stringify(vistos));
+    MP.ult=Date.now();MP.bad=false;
+    MP.msg=(nuevos+cambiados+quitados)?`Importado: ${nuevos} nuevos, ${cambiados} cambiados, ${quitados} quitados.`:'Todo al día.';
+    if(tocados.size){render();if(!manual)toast('Mis Pagos: '+(nuevos?nuevos+' gasto'+(nuevos>1?'s':'')+' nuevo'+(nuevos>1?'s':''):'gastos actualizados'))}
+  }catch(e){
+    MP.bad=true;MP.msg=(e&&e.name==='TypeError')?'No se llega a alpha (¿Tailscale encendido? ¿está publicado /pagos?)':String((e&&e.message)||e);
+  }finally{MP.busy=false;if(S.app==='gastos'&&S.tab==='ajustes')render()}
+}
+function mpHTML(){
+  const c=mpCfg(),base=mpBase();
+  return `<section class="sec"><div class="sec-h"><h2>Mis Pagos</h2><span class="aside">Gastos que aceptas en la app</span></div>
+  <label class="field"><span>Dirección de Mis Pagos en alpha</span><input class="inp" id="mpUrl" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://alpha.xxxx.ts.net:8443/pagos" value="${esc(c.url||base)}"></label>
+  <label class="field"><span>Clave de Mis Pagos</span><input class="inp" id="mpTok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(c.token||'')}"></label>
+  <button class="btn white full" data-act="mp:save">${ic('sync')} Guardar y traer pagos</button>
+  ${MP.msg?`<p class="note" style="${MP.bad?'color:#FF9A8B':''}">${esc(MP.msg)}</p>`:''}
+  <p class="note">Entra solo tu parte de cada pago: lo que es tuyo y, en los compartidos, lo que no te deben. Se actualiza al abrir la app.</p></section>`;
+}
+SECT.mp={click(a){
+  if(a==='save'){const u=($('#mpUrl')||{}).value||'',t=(($('#mpTok')||{}).value||'').trim();
+    kvSet(MP_CFG,JSON.stringify({url:u.trim(),token:t}));MP.msg='Probando…';MP.bad=false;render();mpImportar(true)}
+}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')mpImportar()});
+
 /* ---------- arranque ---------- */
 async function init(){
   render();
@@ -4182,7 +4261,7 @@ async function init(){
     col=db.collection('data/users/'+uidv);S.mode='db';
     col.onSnapshot(snap=>{applySnap(snap);applyTasks(snap);applyGifts(snap);applyHouse(snap);S.ready=true;render()},
       err=>{toast('No se pueden cargar tus datos ('+((err&&err.code)||'error')+').');if(!S.ready){S.mode='local';loadLocal();loadTasksLocal();loadGiftsLocal();loadHouseLocal();S.ready=true;render()}});
-  }else{S.mode='local';loadLocal();loadTasksLocal();loadGiftsLocal();loadHouseLocal();S.ready=true;render();syncArrancar()}
+  }else{S.mode='local';loadLocal();loadTasksLocal();loadGiftsLocal();loadHouseLocal();S.ready=true;render();syncArrancar();setTimeout(mpImportar,1500)}
 }
 window.addEventListener('error',e=>{try{toast('Algo ha fallado: '+(e.message||'error desconocido'))}catch(_){}});
 init();
