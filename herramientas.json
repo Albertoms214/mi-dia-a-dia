@@ -1,0 +1,1232 @@
+[
+ {
+  "id": 1,
+  "nombre": "Nivel Parkside 60 cm",
+  "tipo": "Medición",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/001.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 2,
+  "nombre": "Alicate de corte diagonal Parkside",
+  "tipo": "Alicates y corte",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/002.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 3,
+  "nombre": "Martillo de peña mango de madera",
+  "tipo": "Martillos y percusión",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/003.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 4,
+  "nombre": "Punzón mango amarillo",
+  "tipo": "Destornilladores y puntas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/004.webp",
+  "dudosa": true,
+  "nota": "Parece un punzón o lezna"
+ },
+ {
+  "id": 5,
+  "nombre": "Alicate de bomba de agua Parkside",
+  "tipo": "Alicates y corte",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/005.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 6,
+  "nombre": "Tijeras rojas",
+  "tipo": "Alicates y corte",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/006.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 7,
+  "nombre": "Flexómetro Index 3 m",
+  "tipo": "Medición",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/007.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 8,
+  "nombre": "Cúter amarillo (panel)",
+  "tipo": "Cúteres y cuchillas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/008.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 9,
+  "nombre": "Palanca pata de cabra Tuma",
+  "tipo": "Martillos y percusión",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/009.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 10,
+  "nombre": "Sargento en C Urko 7 cm",
+  "tipo": "Sargentos y abrazaderas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/010.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 11,
+  "nombre": "Juego de destornilladores Parkside (bandeja del panel)",
+  "tipo": "Destornilladores y puntas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/011.webp",
+  "dudosa": false,
+  "nota": "5 grandes arriba y 3 abajo; revisar tipos de punta"
+ },
+ {
+  "id": 12,
+  "nombre": "Llaves Allen métricas (soporte impreso verde)",
+  "tipo": "Llaves",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/012.webp",
+  "dudosa": false,
+  "nota": "Juego completo, rotulado METRIC"
+ },
+ {
+  "id": 13,
+  "nombre": "Llaves Allen SAE (soporte impreso negro)",
+  "tipo": "Llaves",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/013.webp",
+  "dudosa": false,
+  "nota": "Rotulado SAE"
+ },
+ {
+  "id": 14,
+  "nombre": "Llaves Allen SAE (soporte impreso verde)",
+  "tipo": "Llaves",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/014.webp",
+  "dudosa": false,
+  "nota": "Rotulado SAE; con alguna de bola"
+ },
+ {
+  "id": 15,
+  "nombre": "Juego destornilladores Parkside 37 piezas",
+  "tipo": "Destornilladores y puntas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/015.webp",
+  "dudosa": false,
+  "nota": "6 de precisión + destornillador de carraca + 2 tiras de puntas (Torx, Phillips, PZ, hexagonal, plana)"
+ },
+ {
+  "id": 16,
+  "nombre": "Caja azul con tacos",
+  "tipo": "Cajas y organizadores",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/016.webp",
+  "dudosa": false,
+  "nota": "Tacos de varios colores"
+ },
+ {
+  "id": 17,
+  "nombre": "Maletín verde de tornillería",
+  "tipo": "Cajas y organizadores",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/017.webp",
+  "dudosa": false,
+  "nota": "Tornillos y arandelas surtidos"
+ },
+ {
+  "id": 18,
+  "nombre": "Cúter naranja grande",
+  "tipo": "Cúteres y cuchillas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/018.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 19,
+  "nombre": "Cúter rojo grande",
+  "tipo": "Cúteres y cuchillas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/019.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 20,
+  "nombre": "Cúter amarillo pequeño",
+  "tipo": "Cúteres y cuchillas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/020.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 21,
+  "nombre": "Cúter rojo y negro profesional",
+  "tipo": "Cúteres y cuchillas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/021.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 22,
+  "nombre": "Cúter azul pequeño",
+  "tipo": "Cúteres y cuchillas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/022.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 23,
+  "nombre": "Cúter naranja fino",
+  "tipo": "Cúteres y cuchillas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/023.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 24,
+  "nombre": "Cortavidrios",
+  "tipo": "Cúteres y cuchillas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/024.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 25,
+  "nombre": "Cuchillas de cúter (estuche rojo)",
+  "tipo": "Otros",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/025.webp",
+  "dudosa": true,
+  "nota": ""
+ },
+ {
+  "id": 26,
+  "nombre": "Caja transparente con limas, llaves y brocas",
+  "tipo": "Cajas y organizadores",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/026.webp",
+  "dudosa": false,
+  "nota": "Limas, llaves fijas pequeñas, muelas abrasivas, brocas y ruedas negras"
+ },
+ {
+  "id": 27,
+  "nombre": "Mango de lima de madera",
+  "tipo": "Otros",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/027.webp",
+  "dudosa": true,
+  "nota": ""
+ },
+ {
+  "id": 28,
+  "nombre": "Destornillador con cabeza roja y carraca",
+  "tipo": "Destornilladores y puntas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/028.webp",
+  "dudosa": true,
+  "nota": ""
+ },
+ {
+  "id": 29,
+  "nombre": "Destornillador de relojero metálico",
+  "tipo": "Destornilladores y puntas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/029.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 30,
+  "nombre": "Llave de gancho (1)",
+  "tipo": "Llaves",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/030.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 31,
+  "nombre": "Llave de tubo en T",
+  "tipo": "Llaves",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/031.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 32,
+  "nombre": "Destornillador mango negro",
+  "tipo": "Destornilladores y puntas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/032.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 33,
+  "nombre": "Destornillador buscapolos transparente",
+  "tipo": "Destornilladores y puntas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/033.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 34,
+  "nombre": "Destornillador mango rojo",
+  "tipo": "Destornilladores y puntas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/034.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 35,
+  "nombre": "Destornillador mango azul",
+  "tipo": "Destornilladores y puntas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/035.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 36,
+  "nombre": "Llave de gancho (2)",
+  "tipo": "Llaves",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/036.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 38,
+  "nombre": "Cincel o botador pequeño cromado",
+  "tipo": "Martillos y percusión",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/038.webp",
+  "dudosa": true,
+  "nota": ""
+ },
+ {
+  "id": 39,
+  "nombre": "Destornillador mango naranja",
+  "tipo": "Destornilladores y puntas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/039.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 40,
+  "nombre": "Destornillador Stanley amarillo y negro (1)",
+  "tipo": "Destornilladores y puntas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/040.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 41,
+  "nombre": "Destornillador Stanley amarillo y negro (2)",
+  "tipo": "Destornilladores y puntas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/041.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 42,
+  "nombre": "Destornillador de mango ámbar",
+  "tipo": "Destornilladores y puntas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/042.webp",
+  "dudosa": true,
+  "nota": ""
+ },
+ {
+  "id": 43,
+  "nombre": "Bomba de perforación Parkside (caja)",
+  "tipo": "Eléctricas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/043.webp",
+  "dudosa": false,
+  "nota": "Está en su caja; bomba de agua para taladro"
+ },
+ {
+  "id": 44,
+  "nombre": "Medidor láser Parkside con funda",
+  "tipo": "Medición",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/044.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 45,
+  "nombre": "Alicate universal azul y amarillo",
+  "tipo": "Alicates y corte",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/045.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 46,
+  "nombre": "Alicate de punta larga Parkside",
+  "tipo": "Alicates y corte",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/046.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 47,
+  "nombre": "Llave fija doble",
+  "tipo": "Llaves",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/047.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 48,
+  "nombre": "Estuche con llaves de vaso, carraca y puntas",
+  "tipo": "Llaves",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/048.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 49,
+  "nombre": "Remachadora Facom",
+  "tipo": "Alicates y corte",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/049.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 50,
+  "nombre": "Mini alicate amarillo",
+  "tipo": "Alicates y corte",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/050.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 51,
+  "nombre": "Mazo de goma",
+  "tipo": "Martillos y percusión",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/051.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 52,
+  "nombre": "Pie de rey en su funda",
+  "tipo": "Medición",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/052.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 53,
+  "nombre": "Brocas Parkside para pared",
+  "tipo": "Brocas y accesorios",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/053.webp",
+  "dudosa": false,
+  "nota": "Estuche de 3 a 10 mm"
+ },
+ {
+  "id": 54,
+  "nombre": "Brocas Parkside para madera",
+  "tipo": "Brocas y accesorios",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/054.webp",
+  "dudosa": false,
+  "nota": "Estuche de 3 a 10 mm"
+ },
+ {
+  "id": 55,
+  "nombre": "Brocas Parkside para metal (titanio)",
+  "tipo": "Brocas y accesorios",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/055.webp",
+  "dudosa": false,
+  "nota": "Estuche de 1 a 10 mm"
+ },
+ {
+  "id": 56,
+  "nombre": "Estuche negro con vasos, puntas y brocas viejas",
+  "tipo": "Cajas y organizadores",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/056.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 57,
+  "nombre": "Paleta de albañil puntiaguda",
+  "tipo": "Albañilería y espátulas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/057.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 58,
+  "nombre": "Amoladora azul",
+  "tipo": "Eléctricas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/058.webp",
+  "dudosa": true,
+  "nota": ""
+ },
+ {
+  "id": 59,
+  "nombre": "Sierra de corona",
+  "tipo": "Brocas y accesorios",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/059.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 60,
+  "nombre": "Pelacables / crimpadora Parkside con terminales",
+  "tipo": "Alicates y corte",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/060.webp",
+  "dudosa": false,
+  "nota": "Con estuche de terminales y bridas"
+ },
+ {
+  "id": 61,
+  "nombre": "Caja con abrazaderas metálicas Parkside",
+  "tipo": "Cajas y organizadores",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/061.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 62,
+  "nombre": "Sargento de barra en blíster",
+  "tipo": "Sargentos y abrazaderas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/062.webp",
+  "dudosa": false,
+  "nota": "Sin abrir"
+ },
+ {
+  "id": 63,
+  "nombre": "Sargento de barra pequeño",
+  "tipo": "Sargentos y abrazaderas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/063.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 64,
+  "nombre": "Sargento en C grande negro",
+  "tipo": "Sargentos y abrazaderas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/064.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 65,
+  "nombre": "Destornillador de precisión amarillo",
+  "tipo": "Destornilladores y puntas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/065.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 66,
+  "nombre": "Tira de puntas Torx",
+  "tipo": "Destornilladores y puntas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/066.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 67,
+  "nombre": "Tira de puntas Phillips, planas y Torx",
+  "tipo": "Destornilladores y puntas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/067.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 68,
+  "nombre": "Minisargentos en C rojos en blíster",
+  "tipo": "Sargentos y abrazaderas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/068.webp",
+  "dudosa": false,
+  "nota": "Sin abrir; parecen 3"
+ },
+ {
+  "id": 69,
+  "nombre": "Llana de yesero",
+  "tipo": "Albañilería y espátulas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/069.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 70,
+  "nombre": "Azada de mano de jardín",
+  "tipo": "Jardín",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/070.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 71,
+  "nombre": "Rastrillo de mano de jardín",
+  "tipo": "Jardín",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/071.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 72,
+  "nombre": "Puntas y vasos de impacto (maletín rojo)",
+  "tipo": "Brocas y accesorios",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/072.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 73,
+  "nombre": "Brocas de pared y metal (maletín rojo)",
+  "tipo": "Brocas y accesorios",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/073.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 74,
+  "nombre": "Brocas de madera y avellanador (maletín rojo)",
+  "tipo": "Brocas y accesorios",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/074.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 75,
+  "nombre": "Brocas planas, avellanadores y cúter (maletín rojo)",
+  "tipo": "Brocas y accesorios",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/075.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 76,
+  "nombre": "Sierra de calar Black+Decker 400 W (caja)",
+  "tipo": "Eléctricas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/076.webp",
+  "dudosa": false,
+  "nota": "Está en su caja"
+ },
+ {
+  "id": 77,
+  "nombre": "Herramienta rotativa Tacklife RTD34AC con maletín",
+  "tipo": "Eléctricas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/077.webp",
+  "dudosa": false,
+  "nota": "Con eje flexible y accesorios"
+ },
+ {
+  "id": 78,
+  "nombre": "Espátula grande mango de madera (1)",
+  "tipo": "Albañilería y espátulas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/078.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 79,
+  "nombre": "Espátula mediana mango de madera (2)",
+  "tipo": "Albañilería y espátulas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/079.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 80,
+  "nombre": "Espátula estrecha mango amarillo (3)",
+  "tipo": "Albañilería y espátulas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/080.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 81,
+  "nombre": "Espátula ancha mango claro (4)",
+  "tipo": "Albañilería y espátulas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/081.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 82,
+  "nombre": "Espátula mediana mango naranja (5)",
+  "tipo": "Albañilería y espátulas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/082.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 83,
+  "nombre": "Espátula mango marrón (6)",
+  "tipo": "Albañilería y espátulas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/083.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 84,
+  "nombre": "Espátula EXTRA mango rojo oscuro (7)",
+  "tipo": "Albañilería y espátulas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/084.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 85,
+  "nombre": "Llana dentada",
+  "tipo": "Albañilería y espátulas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": null,
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 86,
+  "nombre": "Espátula pequeña (8)",
+  "tipo": "Albañilería y espátulas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/086.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 87,
+  "nombre": "Rasqueta ancha mango de madera (1)",
+  "tipo": "Albañilería y espátulas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/087.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 88,
+  "nombre": "Rasqueta ancha mango de madera (2)",
+  "tipo": "Albañilería y espátulas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/088.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 89,
+  "nombre": "Amoladora Practyl 500 W 115 mm (caja)",
+  "tipo": "Eléctricas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/089.webp",
+  "dudosa": false,
+  "nota": "Está en su caja"
+ },
+ {
+  "id": 90,
+  "nombre": "Disco de corte multimaterial KWB 115 mm",
+  "tipo": "Brocas y accesorios",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/090.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 91,
+  "nombre": "Discos de corte inox Einhell x10 (115 mm)",
+  "tipo": "Brocas y accesorios",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/091.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 92,
+  "nombre": "Hojas de sierra de calar Dexter",
+  "tipo": "Brocas y accesorios",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/092.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 93,
+  "nombre": "Disco de láminas Dexter 115 mm",
+  "tipo": "Brocas y accesorios",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/093.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 94,
+  "nombre": "Taladro percutor Einhell 18 V con batería 2,0 Ah",
+  "tipo": "Eléctricas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/094.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 95,
+  "nombre": "Cargador Einhell Power X-Charger 3 A",
+  "tipo": "Eléctricas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/095.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 96,
+  "nombre": "Batería Einhell 18 V (segunda)",
+  "tipo": "Eléctricas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/096.webp",
+  "dudosa": true,
+  "nota": ""
+ },
+ {
+  "id": 97,
+  "nombre": "Llave inglesa antigua",
+  "tipo": "Llaves",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/097.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 98,
+  "nombre": "Alicate de bomba de agua rojo",
+  "tipo": "Alicates y corte",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/098.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 99,
+  "nombre": "Destornillador largo mango rojo",
+  "tipo": "Destornilladores y puntas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/099.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 100,
+  "nombre": "Alicate de corte pequeño mango amarillo",
+  "tipo": "Alicates y corte",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/100.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 101,
+  "nombre": "Alicate de corte lateral rojo pequeño",
+  "tipo": "Alicates y corte",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/101.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 102,
+  "nombre": "Alicate de corte diagonal mango negro",
+  "tipo": "Alicates y corte",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/102.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 103,
+  "nombre": "Destornillador de varias puntas amarillo y negro",
+  "tipo": "Destornilladores y puntas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/103.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 104,
+  "nombre": "Destornillador mango negro",
+  "tipo": "Destornilladores y puntas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/104.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 105,
+  "nombre": "Destornillador largo mango amarillo",
+  "tipo": "Destornilladores y puntas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/105.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 106,
+  "nombre": "Alicate de corte diagonal naranja",
+  "tipo": "Alicates y corte",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/106.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 107,
+  "nombre": "Destornillador mango amarillo (A)",
+  "tipo": "Destornilladores y puntas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/107.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 108,
+  "nombre": "Rompecristales de emergencia",
+  "tipo": "Otros",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/108.webp",
+  "dudosa": true,
+  "nota": ""
+ },
+ {
+  "id": 109,
+  "nombre": "Destornillador mango amarillo (B)",
+  "tipo": "Destornilladores y puntas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/109.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 110,
+  "nombre": "Destornillador mango amarillo (C)",
+  "tipo": "Destornilladores y puntas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/110.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 111,
+  "nombre": "Pelacables Parkside",
+  "tipo": "Alicates y corte",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/111.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 112,
+  "nombre": "Destornillador Phillips mango naranja",
+  "tipo": "Destornilladores y puntas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/112.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 113,
+  "nombre": "Alicate de ranuras (presión)",
+  "tipo": "Alicates y corte",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/113.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 114,
+  "nombre": "Alicate rojo oscuro y cortaalambres rojo",
+  "tipo": "Alicates y corte",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/114.webp",
+  "dudosa": false,
+  "nota": "Son dos piezas juntas en la foto"
+ },
+ {
+  "id": 115,
+  "nombre": "Tenazas de carpintero",
+  "tipo": "Alicates y corte",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/115.webp",
+  "dudosa": true,
+  "nota": ""
+ },
+ {
+  "id": 116,
+  "nombre": "Tenaza de carpintero",
+  "tipo": "Alicates y corte",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/116.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 117,
+  "nombre": "Destornillador en T con carraca",
+  "tipo": "Destornilladores y puntas",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/117.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 118,
+  "nombre": "Alicate de punta larga cromado",
+  "tipo": "Alicates y corte",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/118.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 119,
+  "nombre": "Tijera de hojalatero grande",
+  "tipo": "Alicates y corte",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/119.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 120,
+  "nombre": "Tijera de hojalatero (2)",
+  "tipo": "Alicates y corte",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/120.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 121,
+  "nombre": "Estuche de llaves de vaso pequeñas",
+  "tipo": "Llaves",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/121.webp",
+  "dudosa": false,
+  "nota": ""
+ },
+ {
+  "id": 122,
+  "nombre": "Juego de vasos y puntas de 1/4 Parkside",
+  "tipo": "Llaves",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/122.webp",
+  "dudosa": false,
+  "nota": "Unas 45 piezas con carraca y destornillador"
+ },
+ {
+  "id": 123,
+  "nombre": "Brocas planas KWB 6 piezas",
+  "tipo": "Brocas y accesorios",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/123.webp",
+  "dudosa": false,
+  "nota": "10, 12, 16, 18, 20 y 25 mm"
+ },
+ {
+  "id": 124,
+  "nombre": "Hojas de sierra de calar Werckmann",
+  "tipo": "Brocas y accesorios",
+  "cantidad": 1,
+  "sitio": "Trastero",
+  "foto": "img/124.webp",
+  "dudosa": false,
+  "nota": ""
+ }
+]
